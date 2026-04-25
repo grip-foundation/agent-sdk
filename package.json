@@ -1,0 +1,53 @@
+{
+  "name": "@grip-foundation/agent-sdk",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Grip Agent SDK — agent operator CLI/runtime for Base wallet ops, policy checks, and key management.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/grip-foundation/agent-sdk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/grip-foundation/agent-sdk/issues"
+  },
+  "homepage": "https://github.com/grip-foundation/agent-sdk#readme",
+  "keywords": [
+    "grip",
+    "agent",
+    "base",
+    "usdc",
+    "cli"
+  ],
+  "bin": {
+    "grip-agent-install": "./bin/install.mjs",
+    "grip-agent-pay": "./bin/pay.mjs",
+    "grip-agent-balance": "./bin/balance.mjs"
+  },
+  "exports": {
+    "./config": "./lib/config.mjs",
+    "./policy": "./lib/policy.mjs",
+    "./wallet": "./lib/wallet.mjs",
+    "./usdc": "./lib/usdc.mjs"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "LICENSE",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "test": "node --test test/config.test.mjs test/policy.test.mjs test/wallet.test.mjs",
+    "test:all": "npm test && npm run test:live",
+    "test:live": "node --test test/usdc.live.test.mjs",
+    "install-wallet": "node bin/install.mjs",
+    "pay": "node bin/pay.mjs",
+    "balance": "node bin/balance.mjs"
+  },
+  "dependencies": {
+    "viem": "^2.21.0"
+  }
+}
