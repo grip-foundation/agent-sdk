@@ -6,7 +6,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/grip-foundation/agent-sdk.git"
+    "url": "git+https://github.com/grip-foundation/agent-sdk.git"
   },
   "bugs": {
     "url": "https://github.com/grip-foundation/agent-sdk/issues"
@@ -20,9 +20,9 @@
     "cli"
   ],
   "bin": {
-    "grip-agent-install": "./bin/install.mjs",
-    "grip-agent-pay": "./bin/pay.mjs",
-    "grip-agent-balance": "./bin/balance.mjs"
+    "grip-agent-install": "bin/grip-agent-install",
+    "grip-agent-pay": "bin/grip-agent-pay",
+    "grip-agent-balance": "bin/grip-agent-balance"
   },
   "exports": {
     "./config": "./lib/config.mjs",
