@@ -1,6 +1,6 @@
 {
   "name": "@grip-foundation/agent-sdk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "description": "Grip Agent SDK — agent operator CLI/runtime for Base wallet ops, policy checks, and key management.",
   "license": "MIT",
@@ -28,11 +28,13 @@
     "./config": "./lib/config.mjs",
     "./policy": "./lib/policy.mjs",
     "./wallet": "./lib/wallet.mjs",
-    "./usdc": "./lib/usdc.mjs"
+    "./usdc": "./lib/usdc.mjs",
+    "./approval": "./lib/approval.mjs"
   },
   "files": [
     "bin",
     "lib",
+    "sql",
     "LICENSE",
     "README.md"
   ],
@@ -40,7 +42,7 @@
     "access": "public"
   },
   "scripts": {
-    "test": "node --test test/config.test.mjs test/policy.test.mjs test/wallet.test.mjs",
+    "test": "node --test test/config.test.mjs test/policy.test.mjs test/wallet.test.mjs test/approval.test.mjs",
     "test:all": "npm test && npm run test:live",
     "test:live": "node --test test/usdc.live.test.mjs",
     "install-wallet": "node bin/install.mjs",
